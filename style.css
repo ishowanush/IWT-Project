@@ -1,0 +1,289 @@
+/* ---------- base ---------- */
+html {
+  font-size: 17px;
+}
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: #faf8f4;
+  color: #222;
+  line-height: 1.65;
+}
+h1, h2, h3, h4, h5, .navbar-brand {
+  font-family: Georgia, "Times New Roman", serif;
+}
+main {
+  flex-grow: 1;
+}
+
+/* ---------- navbar ---------- */
+.navbar {
+  background-color: #1b1b1b;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+.navbar-brand {
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+  color: #d4af37 !important;
+}
+.navbar .nav-link {
+  position: relative;
+  color: #e6e6e6;
+  font-size: 1.15rem;
+  padding: 12px 24px;
+  margin-left: 6px;
+  border-radius: 6px;
+  transition: color 0.2s, background-color 0.2s, transform 0.12s;
+}
+/* gold line that slides in under the link on hover */
+.navbar .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 6px;
+  height: 2px;
+  background-color: #d4af37;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.navbar .nav-link:hover {
+  color: #d4af37;
+  background-color: rgba(212, 175, 55, 0.08);
+}
+.navbar .nav-link:hover::after {
+  transform: scaleX(1);
+}
+/* click: the link presses in and flashes gold */
+.navbar .nav-link:active {
+  transform: scale(0.9);
+  background-color: rgba(212, 175, 55, 0.35);
+  color: #fff;
+}
+/* page you are on: underline draws itself when the page loads */
+.navbar .nav-link.active {
+  color: #d4af37;
+}
+.navbar .nav-link.active::after {
+  transform: scaleX(1);
+  animation: draw-line 0.5s ease;
+}
+@keyframes draw-line {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.navbar-toggler {
+  border-color: #777;
+  padding: 8px 12px;
+  transition: transform 0.12s;
+}
+.navbar-toggler:active {
+  transform: scale(0.9);
+}
+.navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* ---------- headings ---------- */
+.page-title {
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  border-bottom: 3px solid #d4af37;
+  display: inline-block;
+  padding-bottom: 6px;
+  margin-bottom: 28px;
+}
+.section {
+  padding: 56px 0 8px;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  background-color: #1b1b1b;
+  color: #f1f1f1;
+  padding: clamp(60px, 12vw, 130px) 0;
+  text-align: center;
+}
+.hero-logo {
+  display: block;
+  width: clamp(120px, 24vw, 180px);
+  height: auto;
+  margin: 0 auto 22px;
+}
+.hero h1 {
+  color: #d4af37;
+  font-size: clamp(2.4rem, 8vw, 4.6rem);
+  margin-bottom: 8px;
+}
+.hero .tagline {
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+.hero p.intro {
+  max-width: 620px;
+  margin: 0 auto 30px;
+  font-size: clamp(1rem, 2.4vw, 1.2rem);
+  color: #ccc;
+}
+
+.btn-gold {
+  background-color: #d4af37;
+  border-color: #d4af37;
+  color: #1b1b1b;
+  font-weight: 600;
+  padding: 10px 26px;
+}
+.btn-gold:hover {
+  background-color: #b8962c;
+  border-color: #b8962c;
+  color: #fff;
+}
+.btn-outline-gold {
+  border: 2px solid #d4af37;
+  color: #d4af37;
+  font-weight: 600;
+  padding: 8px 26px;
+}
+.btn-outline-gold:hover {
+  background-color: #d4af37;
+  color: #1b1b1b;
+}
+
+/* ---------- watch cards (flex) ---------- */
+.watch-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px;
+  justify-content: center;
+}
+.watch-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 250px;
+  max-width: 330px;
+  background: #fff;
+  border: 1px solid #e0dccf;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+}
+.watch-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.18);
+  border-color: #d4af37;
+}
+.watch-pic {
+  background-color: #fff;
+  border-bottom: 1px solid #eee;
+}
+.watch-pic img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+.watch-body {
+  padding: 18px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+.watch-body h5 {
+  margin: 2px 0 8px;
+  font-size: 1.2rem;
+}
+.watch-brand {
+  color: #777;
+  font-size: 0.9rem;
+}
+.watch-body p {
+  font-size: 0.95rem;
+  flex-grow: 1;
+}
+.watch-price {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #8a6d1a;
+}
+
+/* ---------- info boxes ---------- */
+.info-box {
+  background: #fff;
+  border: 1px solid #e0dccf;
+  border-top: 4px solid #d4af37;
+  border-radius: 6px;
+  padding: 22px;
+  height: 100%;
+}
+.brand-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 34px;
+  justify-content: center;
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+  color: #555;
+}
+.cta-band {
+  background-color: #1b1b1b;
+  color: #f1f1f1;
+  text-align: center;
+  padding: 50px 15px;
+  margin-top: 60px;
+}
+.cta-band h3 {
+  color: #d4af37;
+}
+
+/* ---------- footer ---------- */
+footer {
+  background-color: #111;
+  color: #aaa;
+  padding: 22px 0;
+  font-size: 0.92rem;
+}
+footer a {
+  color: #d4af37;
+  text-decoration: none;
+}
+
+/* ---------- login ---------- */
+.login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  background-color: #1b1b1b;
+}
+.login-box {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  border-radius: 8px;
+  padding: clamp(24px, 6vw, 40px);
+}
+.login-logo {
+  display: block;
+  width: clamp(130px, 40vw, 170px);
+  height: auto;
+  margin: 0 auto 14px;
+}
+.login-box h2 {
+  color: #8a6d1a;
+  font-size: 2rem;
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 576px) {
+  html { font-size: 16px; }
+  .section { padding-top: 40px; }
+  .watch-card { max-width: 100%; }
+  .navbar .nav-link { padding: 14px 16px; margin-left: 0; }
+  .navbar .nav-link::after { left: 16px; right: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
